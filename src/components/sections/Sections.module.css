@@ -1,0 +1,299 @@
+/* ── Shared ── */
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.sectionTitle {
+  font-size: clamp(32px, 4vw, 52px);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.sectionSub {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* ── Process ── */
+.process {
+  padding: var(--space-10) 0;
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 56px;
+  position: relative;
+}
+
+.processGrid::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 12.5%; right: 12.5%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-cyan) 30%,
+    var(--accent-pink) 70%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.step {
+  text-align: center;
+  padding: 0 20px;
+}
+
+.stepNum {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  position: relative;
+  z-index: 1;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-spring),
+    border-color var(--transition-base);
+}
+
+.step:hover .stepNum {
+  background: var(--accent-cyan);
+  color: #0B0F14;
+  border-color: var(--accent-cyan);
+  transform: scale(1.1);
+}
+
+.stepTitle {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.stepDesc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ── Technologies ── */
+.tech {
+  padding: var(--space-9) 0 var(--space-10);
+}
+
+.techGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.chip {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast);
+  cursor: default;
+}
+
+.chip:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+  background: var(--accent-cyan-10);
+}
+
+/* Category accent colours */
+.chip_frontend:hover { border-color: var(--accent-cyan); background: var(--accent-cyan-10); }
+.chip_backend:hover  { border-color: #6366F1; background: rgba(99,102,241,0.08); color: #818CF8; }
+.chip_cms:hover      { border-color: var(--accent-pink); background: var(--accent-pink-10); }
+.chip_design:hover   { border-color: #F59E0B; background: rgba(245,158,11,0.08); color: #FBBF24; }
+.chip_deploy:hover   { border-color: var(--accent-cyan); background: var(--accent-cyan-10); }
+.chip_analytics:hover{ border-color: #10B981; background: rgba(16,185,129,0.08); color: #34D399; }
+.chip_ai:hover       { border-color: var(--accent-pink); background: var(--accent-pink-10); }
+
+/* ── About ── */
+.about {
+  padding: var(--space-10) 0;
+  border-top: 1px solid var(--border);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 0;
+}
+
+.aboutVisual {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  transition: border-color var(--transition-fast);
+}
+.metric:hover { border-color: var(--border-hover); }
+
+.metricIcon { font-size: 22px; flex-shrink: 0; }
+
+.metricValue {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.metricDesc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.aboutText {}
+
+.aboutTitle {
+  font-size: clamp(28px, 3.5vw, 44px);
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+
+.aboutPara {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.highlight { color: var(--accent-cyan); font-weight: 500; }
+
+.industries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.industryTag {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+.industryTag:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* ── CTA ── */
+.cta {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: var(--space-11) 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaGlow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(
+    ellipse,
+    rgba(29, 233, 214, 0.07) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.ctaInner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ctaLabel { justify-content: center; display: flex; }
+
+.ctaTitle {
+  font-size: clamp(36px, 5vw, 64px);
+  margin: 0 auto 20px;
+  line-height: 1.08;
+}
+
+.ctaSub {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 44px;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaActions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .aboutGrid { gap: 48px; }
+  .processGrid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .processGrid::before { display: none; }
+}
+
+@media (max-width: 768px) {
+  .inner { padding: 0 24px; }
+  .aboutGrid { grid-template-columns: 1fr; gap: 40px; }
+  .cta { padding: var(--space-9) 24px; }
+  .ctaActions { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 600px) {
+  .processGrid { grid-template-columns: 1fr; }
+}
