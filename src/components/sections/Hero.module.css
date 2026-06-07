@@ -1,3 +1,8 @@
+/* ══════════════════════════════════════════
+   Hero Section
+   Glass + Organic LED dot trails
+══════════════════════════════════════════ */
+
 .hero {
   min-height: 100vh;
   display: flex;
@@ -8,62 +13,229 @@
   padding: 120px 40px 80px;
   position: relative;
   overflow: hidden;
+  background: var(--bg-primary);
 }
 
-/* ── Animated background ── */
-.bg {
+/* ─────────────────────────────────────────
+   Layer 1 — Deep ambient blobs
+   Large, very blurry, low opacity.
+   GPU-composited: only transform animates.
+───────────────────────────────────────── */
+.ambient {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 0;
 }
 
-.orb {
+.blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  will-change: transform;
+  filter: blur(100px);
 }
 
-.orb1 {
+.blob1 {
+  width: 700px; height: 700px;
+  background: var(--accent-cyan);
+  opacity: 0.09;
+  top: -200px; left: -200px;
+  animation: blobDrift1 14s ease-in-out infinite;
+}
+.blob2 {
   width: 600px; height: 600px;
-  background: var(--accent-cyan);
-  opacity: 0.10;
-  top: -150px; left: -150px;
-  animation: drift 10s ease-in-out infinite;
-}
-.orb2 {
-  width: 500px; height: 500px;
   background: var(--accent-pink);
-  opacity: 0.08;
-  bottom: -100px; right: -100px;
-  animation: drift 12s ease-in-out infinite reverse;
+  opacity: 0.07;
+  bottom: -150px; right: -150px;
+  animation: blobDrift2 18s ease-in-out infinite;
 }
-.orb3 {
-  width: 350px; height: 350px;
+.blob3 {
+  width: 400px; height: 400px;
   background: var(--accent-cyan);
-  opacity: 0.06;
-  bottom: 20%; left: 20%;
-  animation: drift 8s ease-in-out infinite 2s;
+  opacity: 0.05;
+  top: 40%; left: 30%;
+  animation: blobDrift3 11s ease-in-out infinite 3s;
 }
 
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0); }
-  33%       { transform: translate(30px, -20px); }
-  66%       { transform: translate(-20px, 30px); }
+/* Organic blob paths — non-linear, no straight lines */
+@keyframes blobDrift1 {
+  0%   { transform: translate(0px,   0px)   scale(1);    border-radius: 60% 40% 55% 45%; }
+  20%  { transform: translate(40px, -30px)  scale(1.04); border-radius: 40% 60% 45% 55%; }
+  45%  { transform: translate(20px,  50px)  scale(0.97); border-radius: 55% 45% 60% 40%; }
+  70%  { transform: translate(-30px, 20px)  scale(1.02); border-radius: 45% 55% 40% 60%; }
+  100% { transform: translate(0px,   0px)   scale(1);    border-radius: 60% 40% 55% 45%; }
+}
+@keyframes blobDrift2 {
+  0%   { transform: translate(0px,  0px)   scale(1);    border-radius: 50% 50% 40% 60%; }
+  25%  { transform: translate(-40px, 30px) scale(1.05); border-radius: 60% 40% 55% 45%; }
+  55%  { transform: translate(25px, -40px) scale(0.96); border-radius: 45% 55% 50% 50%; }
+  80%  { transform: translate(40px,  15px) scale(1.03); border-radius: 55% 45% 60% 40%; }
+  100% { transform: translate(0px,  0px)   scale(1);    border-radius: 50% 50% 40% 60%; }
+}
+@keyframes blobDrift3 {
+  0%   { transform: translate(0px,  0px)   scale(1); }
+  35%  { transform: translate(30px, -25px) scale(1.06); }
+  65%  { transform: translate(-20px, 35px) scale(0.95); }
+  100% { transform: translate(0px,  0px)   scale(1); }
 }
 
+/* ─────────────────────────────────────────
+   Layer 2 — Organic LED dot trails
+   Each dot is a small circle with a glowing
+   box-shadow "LED" effect.
+   Paths are multi-keyframe curves — not 
+   straight lines, not uniform timing.
+   will-change: transform keeps them on their
+   own composited layer.
+   No JS. No scroll listeners.
+───────────────────────────────────────── */
+.trails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dot {
+  position: absolute;
+  will-change: transform;
+}
+
+.dotCore {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Cyan dot glow */
+.dotCore[data-color="cyan"] {
+  background: var(--accent-cyan);
+  box-shadow:
+    0 0  6px 2px rgba(29, 233, 214, 0.9),
+    0 0 16px 6px rgba(29, 233, 214, 0.5),
+    0 0 32px 12px rgba(29, 233, 214, 0.2);
+}
+/* Pink dot glow */
+.dotCore[data-color="pink"] {
+  background: var(--accent-pink);
+  box-shadow:
+    0 0  6px 2px rgba(255, 95, 162, 0.9),
+    0 0 16px 6px rgba(255, 95, 162, 0.5),
+    0 0 32px 12px rgba(255, 95, 162, 0.2);
+}
+
+/* ── Cyan dot 1 — upper region, wide arc ── */
+.dotC1 {
+  top: 15%; left: 10%;
+  animation: pathC1 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes pathC1 {
+  0%   { transform: translate(0vw,   0vh); }
+  15%  { transform: translate(8vw,   -4vh); }
+  30%  { transform: translate(18vw,   3vh); }
+  48%  { transform: translate(28vw,  -8vh); }
+  60%  { transform: translate(22vw,   6vh); }
+  75%  { transform: translate(12vw,   2vh); }
+  88%  { transform: translate(4vw,   -3vh); }
+  100% { transform: translate(0vw,   0vh); }
+}
+
+/* ── Cyan dot 2 — mid-left, swooping curve ── */
+.dotC2 {
+  top: 55%; left: 5%;
+  animation: pathC2 20s cubic-bezier(0.37, 0, 0.63, 1) infinite 2s;
+}
+@keyframes pathC2 {
+  0%   { transform: translate(0vw,  0vh); }
+  20%  { transform: translate(12vw, -12vh); }
+  40%  { transform: translate(30vw, -5vh); }
+  55%  { transform: translate(45vw, -18vh); }
+  70%  { transform: translate(38vw, -8vh); }
+  85%  { transform: translate(20vw,  3vh); }
+  100% { transform: translate(0vw,  0vh); }
+}
+
+/* ── Cyan dot 3 — bottom right, lazy loop ── */
+.dotC3 {
+  top: 75%; right: 15%;
+  animation: pathC3 13s ease-in-out infinite 5s;
+}
+@keyframes pathC3 {
+  0%   { transform: translate(0vw,  0vh); }
+  25%  { transform: translate(-10vw, -8vh); }
+  50%  { transform: translate(-22vw, -3vh); }
+  75%  { transform: translate(-14vw,  5vh); }
+  100% { transform: translate(0vw,   0vh); }
+}
+
+/* ── Pink dot 1 — top right, diagonal sweep ── */
+.dotP1 {
+  top: 10%; right: 10%;
+  animation: pathP1 22s cubic-bezier(0.42, 0, 0.58, 1) infinite 1s;
+}
+@keyframes pathP1 {
+  0%   { transform: translate(0vw,    0vh); }
+  18%  { transform: translate(-15vw,  8vh); }
+  35%  { transform: translate(-35vw,  3vh); }
+  52%  { transform: translate(-48vw, 15vh); }
+  67%  { transform: translate(-30vw, 22vh); }
+  82%  { transform: translate(-15vw, 14vh); }
+  100% { transform: translate(0vw,    0vh); }
+}
+
+/* ── Pink dot 2 — centre, small tight orbit ── */
+.dotP2 {
+  top: 45%; left: 50%;
+  animation: pathP2 9s linear infinite 3s;
+}
+@keyframes pathP2 {
+  0%   { transform: translate(0vw,   0vh); }
+  16%  { transform: translate(4vw,  -5vh); }
+  33%  { transform: translate(8vw,   2vh); }
+  50%  { transform: translate(3vw,   7vh); }
+  66%  { transform: translate(-4vw,  4vh); }
+  83%  { transform: translate(-6vw, -2vh); }
+  100% { transform: translate(0vw,   0vh); }
+}
+
+/* ── Mixed dot — small, fast, accent ── */
+.dotM1 {
+  top: 30%; right: 30%;
+  animation: pathM1 11s cubic-bezier(0.55, 0.06, 0.68, 0.19) infinite 7s;
+}
+/* Smaller core for accent dot */
+.dotM1 .dotCore {
+  width: 4px;
+  height: 4px;
+}
+@keyframes pathM1 {
+  0%   { transform: translate(0vw,  0vh); }
+  22%  { transform: translate(6vw, -9vh); }
+  50%  { transform: translate(-4vw, -14vh); }
+  78%  { transform: translate(-8vw, -5vh); }
+  100% { transform: translate(0vw,  0vh); }
+}
+
+/* ─────────────────────────────────────────
+   Layer 3 — Subtle grid
+───────────────────────────────────────── */
 .grid {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image:
-    linear-gradient(rgba(29, 233, 214, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 233, 214, 0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(rgba(29, 233, 214, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 233, 214, 0.02) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
 }
 
-/* ── Content ── */
+/* ─────────────────────────────────────────
+   Content
+───────────────────────────────────────── */
 .content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 900px;
 }
 
@@ -106,21 +278,57 @@
   animation: fadeUp 0.8s ease 0.3s both;
 }
 
-/* ── Stats ── */
+/* ─────────────────────────────────────────
+   Glassmorphism stats bar
+───────────────────────────────────────── */
 .stats {
   display: flex;
-  gap: 0;
   margin-top: 72px;
   flex-wrap: wrap;
   justify-content: center;
   animation: fadeUp 0.8s ease 0.45s both;
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.02);
+  position: relative;
+
+  /* Glass effect */
+  border: 1px solid rgba(29, 233, 214, 0.15);
+  background: rgba(255, 255, 255, 0.04);
 }
+
+/* Backdrop blur — progressive enhancement */
+@supports (backdrop-filter: blur(12px)) {
+  .stats {
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
 [data-theme="light"] .stats {
-  background: rgba(0, 0, 0, 0.02);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(13, 184, 168, 0.20);
+}
+@supports (backdrop-filter: blur(12px)) {
+  [data-theme="light"] .stats {
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  }
+}
+
+/* Cyan shimmer line along top of stats bar */
+.stats::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(29, 233, 214, 0.6) 50%,
+    transparent
+  );
+  pointer-events: none;
 }
 
 .stat {
@@ -128,7 +336,7 @@
   min-width: 120px;
   padding: 24px 32px;
   text-align: center;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid rgba(29, 233, 214, 0.08);
 }
 .stat:last-child { border-right: none; }
 
@@ -141,30 +349,37 @@
   line-height: 1;
   margin-bottom: 4px;
 }
-
 .statSuffix { color: var(--accent-cyan); }
 
 .statLabel {
   font-size: 13px;
   color: var(--text-secondary);
-  font-weight: 400;
 }
 
-/* ── Scroll hint ── */
+/* ─────────────────────────────────────────
+   Scroll hint
+───────────────────────────────────────── */
 .scrollHint {
   position: absolute;
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
   animation: fadeUp 1s ease 0.8s both;
+  z-index: 2;
 }
-
 .scrollLine {
-  width: 1px;
-  height: 48px;
+  width: 1px; height: 48px;
   background: linear-gradient(to bottom, var(--accent-cyan), transparent);
   margin: 0 auto;
-  animation: scrollPulse 2s ease infinite;
+  animation: scrollPulse 2.2s ease infinite;
+}
+
+/* ─────────────────────────────────────────
+   Keyframes
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes scrollPulse {
@@ -173,15 +388,21 @@
   100% { opacity: 0; transform: scaleY(1); transform-origin: top; }
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ─────────────────────────────────────────
+   Reduced motion
+───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .dot { animation: none; }
+  .scrollLine { animation: none; opacity: 0.5; }
 }
 
-/* ── Responsive ── */
+/* ─────────────────────────────────────────
+   Responsive
+───────────────────────────────────────── */
 @media (max-width: 768px) {
-  .hero { padding: 100px 24px 60px; }
-  .stats { gap: 0; }
-  .stat { padding: 20px 20px; }
-  .ctas { flex-direction: column; align-items: center; }
+  .hero   { padding: 100px 24px 60px; }
+  .stat   { padding: 20px 16px; }
+  .ctas   { flex-direction: column; align-items: center; }
+  /* Fewer dots on mobile for perf */
+  .dotC2, .dotP2, .dotM1 { display: none; }
 }

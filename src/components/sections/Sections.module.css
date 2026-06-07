@@ -227,7 +227,7 @@
 
 /* ── CTA ── */
 .cta {
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
   border-top: 1px solid var(--border);
   padding: var(--space-11) 40px;
   text-align: center;
@@ -235,30 +235,152 @@
   overflow: hidden;
 }
 
-.ctaGlow {
+/* Deep ambient blobs */
+.cta::before {
+  content: '';
   position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  opacity: 0.07;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 700px; height: 400px;
-  background: radial-gradient(
-    ellipse,
-    rgba(29, 233, 214, 0.07) 0%,
-    transparent 70%
-  );
+  filter: blur(100px);
   pointer-events: none;
+  animation: ctaBlob 14s ease-in-out infinite;
+  will-change: transform;
+}
+.cta::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: var(--accent-pink);
+  opacity: 0.05;
+  bottom: -100px; right: 10%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: ctaBlob2 18s ease-in-out infinite 3s;
+  will-change: transform;
+}
+@keyframes ctaBlob {
+  0%,100% { transform: translate(-50%,-50%) scale(1); border-radius: 50%; }
+  33%     { transform: translate(-45%,-55%) scale(1.06); border-radius: 60% 40% 55% 45%; }
+  66%     { transform: translate(-55%,-45%) scale(0.96); border-radius: 45% 55% 40% 60%; }
+}
+@keyframes ctaBlob2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(-40px,-30px) scale(1.08); }
 }
 
+/* Organic dot trails inside CTA (3 dots — less than hero) */
+.ctaDot1, .ctaDot2, .ctaDot3 {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+.ctaDot1 {
+  top: 20%; left: 8%;
+  animation: ctaPath1 18s cubic-bezier(0.45,0.05,0.55,0.95) infinite;
+}
+.ctaDot2 {
+  bottom: 25%; right: 12%;
+  animation: ctaPath2 14s ease-in-out infinite 4s;
+}
+.ctaDot3 {
+  top: 60%; left: 40%;
+  animation: ctaPath3 22s linear infinite 8s;
+}
+.ctaDotCore {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow:
+    0 0  5px 2px rgba(29, 233, 214, 0.85),
+    0 0 14px 5px rgba(29, 233, 214, 0.45),
+    0 0 28px 10px rgba(29, 233, 214, 0.18);
+}
+.ctaDot2 .ctaDotCore {
+  background: var(--accent-pink);
+  box-shadow:
+    0 0  5px 2px rgba(255, 95, 162, 0.85),
+    0 0 14px 5px rgba(255, 95, 162, 0.45),
+    0 0 28px 10px rgba(255, 95, 162, 0.18);
+}
+@keyframes ctaPath1 {
+  0%   { transform: translate(0vw, 0vh); }
+  20%  { transform: translate(10vw, -5vh); }
+  45%  { transform: translate(22vw, 3vh); }
+  65%  { transform: translate(16vw,-10vh); }
+  85%  { transform: translate(6vw, -3vh); }
+  100% { transform: translate(0vw, 0vh); }
+}
+@keyframes ctaPath2 {
+  0%   { transform: translate(0vw, 0vh); }
+  30%  { transform: translate(-12vw, -8vh); }
+  60%  { transform: translate(-20vw, 5vh); }
+  100% { transform: translate(0vw, 0vh); }
+}
+@keyframes ctaPath3 {
+  0%   { transform: translate(0vw, 0vh); }
+  25%  { transform: translate(8vw, -12vh); }
+  50%  { transform: translate(-6vw, -8vh); }
+  75%  { transform: translate(-14vw, 4vh); }
+  100% { transform: translate(0vw, 0vh); }
+}
+
+/* Glassmorphism card wrapping the CTA content */
 .ctaInner {
   position: relative;
-  z-index: 1;
-  max-width: 700px;
+  z-index: 2;
+  max-width: 680px;
   margin: 0 auto;
+  padding: 64px 56px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(29, 233, 214, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+@supports (backdrop-filter: blur(20px)) {
+  .ctaInner {
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    background: rgba(255, 255, 255, 0.025);
+  }
+}
+[data-theme="light"] .ctaInner {
+  background: rgba(255, 255, 255, 0.60);
+  border-color: rgba(13, 184, 168, 0.18);
+}
+@supports (backdrop-filter: blur(20px)) {
+  [data-theme="light"] .ctaInner {
+    backdrop-filter: blur(20px) saturate(2);
+    -webkit-backdrop-filter: blur(20px) saturate(2);
+  }
+}
+
+/* Shimmer line at top of glass card */
+.ctaInner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 15%; right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(29, 233, 214, 0.5) 50%,
+    transparent
+  );
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta::before, .cta::after,
+  .ctaDot1, .ctaDot2, .ctaDot3 { animation: none; }
 }
 
 .ctaLabel { justify-content: center; display: flex; }
 
 .ctaTitle {
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(36px, 5vw, 60px);
   margin: 0 auto 20px;
   line-height: 1.08;
 }
@@ -268,7 +390,7 @@
   color: var(--text-secondary);
   margin-bottom: 44px;
   line-height: 1.7;
-  max-width: 480px;
+  max-width: 460px;
   margin-left: auto;
   margin-right: auto;
 }

@@ -179,7 +179,10 @@ export function CTA() {
 
   return (
     <section id="contact" className={styles.cta} aria-label="Contact">
-      <div className={styles.ctaGlow} aria-hidden="true" />
+      {/* Organic LED dot trails — CTA section only */}
+      <div className={styles.ctaDot1} aria-hidden="true"><div className={styles.ctaDotCore} /></div>
+      <div className={styles.ctaDot2} aria-hidden="true"><div className={styles.ctaDotCore} /></div>
+      <div className={styles.ctaDot3} aria-hidden="true"><div className={styles.ctaDotCore} /></div>
       <div className={styles.ctaInner}>
         <SectionLabel className={styles.ctaLabel}>Let's Work Together</SectionLabel>
         <h2 className={styles.ctaTitle}>

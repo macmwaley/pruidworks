@@ -1,5 +1,5 @@
 .card {
-  background: var(--bg-card);
+  background: rgba(15, 25, 35, 0.55);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -9,11 +9,28 @@
     box-shadow var(--transition-base),
     border-color var(--transition-base);
 }
+@supports (backdrop-filter: blur(8px)) {
+  .card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(15, 25, 35, 0.40);
+  }
+}
+[data-theme="light"] .card {
+  background: rgba(255,255,255,0.60);
+}
+@supports (backdrop-filter: blur(8px)) {
+  [data-theme="light"] .card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.50);
+  }
+}
 
 .card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--border-hover);
+  border-color: var(--accent-cyan);
 }
 
 .featured {
